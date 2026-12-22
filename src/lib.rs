@@ -4,12 +4,13 @@ mod macos;
     target_os = "macos",
     target_os = "windows",
     target_os = "linux",
-    target_os = "freebsd"
+    target_os = "freebsd",
+    target_os = "openbsd"
 )))]
 mod unsupported;
 #[cfg(target_os = "windows")]
 mod win;
-#[cfg(any(target_os = "linux", target_os = "freebsd"))]
+#[cfg(any(target_os = "linux", target_os = "freebsd", target_os = "openbsd"))]
 mod x11;
 
 mod clipboard;

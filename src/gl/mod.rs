@@ -1,7 +1,7 @@
 use std::ffi::c_void;
 use std::marker::PhantomData;
 
-#[cfg(not(any(target_os = "linux", target_os = "freebsd")))]
+#[cfg(not(any(target_os = "linux", target_os = "freebsd", target_os = "openbsd")))]
 use raw_window_handle::RawWindowHandle;
 
 #[cfg(target_os = "windows")]
@@ -9,9 +9,9 @@ mod win;
 #[cfg(target_os = "windows")]
 use win as platform;
 
-#[cfg(any(target_os = "linux", target_os = "freebsd"))]
+#[cfg(any(target_os = "linux", target_os = "freebsd", target_os = "openbsd"))]
 pub(crate) mod x11;
-#[cfg(any(target_os = "linux", target_os = "freebsd"))]
+#[cfg(any(target_os = "linux", target_os = "freebsd", target_os = "openbsd"))]
 pub(crate) use self::x11 as platform;
 
 #[cfg(target_os = "macos")]
@@ -73,7 +73,7 @@ pub struct GlContext {
 }
 
 impl GlContext {
-    #[cfg(not(any(target_os = "linux", target_os = "freebsd")))]
+    #[cfg(not(any(target_os = "linux", target_os = "freebsd", target_os = "openbsd")))]
     pub(crate) unsafe fn create(
         parent: &RawWindowHandle, config: GlConfig,
     ) -> Result<GlContext, GlError> {
@@ -84,7 +84,7 @@ impl GlContext {
     /// The X11 version needs to be set up in a different way compared to the Windows and macOS
     /// versions. So the platform-specific versions should be used to construct the context within
     /// baseview, and then this object can be passed to the user.
-    #[cfg(any(target_os = "linux", target_os = "freebsd"))]
+    #[cfg(any(target_os = "linux", target_os = "freebsd", target_os = "openbsd"))]
     pub(crate) fn new(context: platform::GlContext) -> GlContext {
         GlContext { context, phantom: PhantomData }
     }
